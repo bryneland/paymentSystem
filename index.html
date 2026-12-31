@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nightmare's Nook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Homemade+Apple&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #120f12;
+      --surface: #181418;
+      --surface-2: #211b20;
+      --line: #32282d;
+      --text: #f1ecf4;
+      --muted: #a496a6;
+      --mocha: #b88b72;
+      --silver: #d8d0e3;
+      --danger: #fb7185;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Quicksand", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, #1d1518 0%, var(--bg) 45%, #0d0b0e 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 28px 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .card.wide {
+      max-width: 660px;
+    }
+
+    .eyebrow {
+      font-family: "Fredoka", sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mocha);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-family: "Fredoka", sans-serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .order-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--silver);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.55;
+      margin-bottom: 20px;
+    }
+
+    /* ToS */
+    .tos-body {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 18px 0;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: #e4dde8;
+    }
+
+    .tos-block {
+      margin-bottom: 18px;
+    }
+
+    .tos-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .tos-block h2 {
+      font-family: "Fredoka", sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--mocha);
+      margin-bottom: 6px;
+    }
+
+    .tos-block p {
+      margin-bottom: 6px;
+    }
+
+    .tos-block ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .tos-block ul ul {
+      margin-top: 4px;
+      color: var(--muted);
+    }
+
+    .agree-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 18px;
+      cursor: pointer;
+    }
+
+    .agree-box input {
+      margin-top: 2px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--mocha);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* Receipt */
+    .receipt {
+      background: var(--surface-2);
+      border: 1px dashed #4a3a3e;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 20px;
+      font-size: 0.92rem;
+    }
+
+    .receipt-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .receipt-top strong {
+      font-family: "Fredoka", sans-serif;
+      font-size: 1.05rem;
+    }
+
+    .receipt-top span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .item-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+      color: #ebe4ef;
+    }
+
+    .item-line span:last-child {
+      color: var(--muted);
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+
+    .total-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line);
+      font-family: "Fredoka", sans-serif;
+      font-size: 1.2rem;
+      color: var(--mocha);
+    }
+
+    .receipt-note {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Buttons */
+    .btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: #6b4635;
+      border: 1px solid #8c604b;
+      color: #fff;
+      font-family: "Fredoka", sans-serif;
+      font-size: 1rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover:not(.disabled) {
+      background: #7c523e;
+      transform: translateY(-1px);
+    }
+
+    .btn.disabled {
+      opacity: 0.38;
+      pointer-events: none;
+    }
+
+    .checkout-sub {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    .back-link {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-family: "Quicksand", sans-serif;
+      font-weight: 700;
+      font-size: 0.86rem;
+      margin-top: 16px;
+      padding: 6px;
+      cursor: pointer;
+    }
+
+    .back-link:hover {
+      color: var(--text);
+    }
+
+    /* Paid / Thank You */
+    .paid-grid {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-top: 8px;
+    }
+
+    .avatar-box {
+      width: 150px;
+      height: 150px;
+      flex-shrink: 0;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid var(--line);
+      background: var(--surface-2);
+    }
+
+    .avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .paid-details {
+      flex: 1;
+    }
+
+    .paid-details .lead {
+      margin-bottom: 18px;
+    }
+
+    .sign-off {
+      display: inline-flex;
+      flex-direction: column;
+      padding: 10px 18px 8px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+    }
+
+    .sign-off .signed-text {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .sign-off .handwriting {
+      font-family: "Homemade Apple", cursive;
+      font-size: 1.5rem;
+      color: var(--mocha);
+      line-height: 1.6;
+    }
+
+    .err {
+      color: var(--danger);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 540px) {
+      .paid-grid {
+        flex-direction: column;
+        text-align: center;
+        gap: 18px;
+      }
+
+      .sign-off {
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card" id="app">
+    <div class="eyebrow">Nightmare's Nook</div>
+    <p class="lead">Loading...</p>
+  </main>
+
+  <script>
+    const SHEET_CSV_URL =
+      "https://docs.google.com/spreadsheets/d/e/2PACX-1vSk0vZ7jYKxEN5eiwZkKzypfI-vdFpf8237Xp2e8RdEL5uazI9P1sh6dPdqhUqSBuk9rb7N2pXcXf16/pub?gid=0&single=true&output=csv";
+
+    // Swap this with your Roblox avatar image URL or local file path
+    const ROBLOX_PFP_URL = "https://placehold.co/300x300/211b20/d8d0e3?text=Avatar";
+
+    function getParams() {
+      const params = new URLSearchParams(window.location.search);
+      const path = window.location.pathname.replace(/^\/+|\/+$/g, "").toLowerCase();
+      const lastSegment = path && path !== "index.html" ? path.split("/").pop() : "";
+
+      const isPaid = params.get("paid") === "true" || lastSegment === "paid";
+
+      let rawId = params.get("order") || "";
+      if (!rawId && lastSegment && lastSegment !== "paid") {
+        rawId = lastSegment;
+      }
+
+      const id = rawId.trim().toLowerCase().replace(/^order/i, "");
+      return { id, isPaid };
+    }
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let cell = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+
+        if (ch === '"' && inQuotes && next === '"') {
+          cell += '"';
+          i++;
+        } else if (ch === '"') {
+          inQuotes = !inQuotes;
+        } else if (ch === "," && !inQuotes) {
+          row.push(cell.trim());
+          cell = "";
+        } else if ((ch === "\n" || ch === "\r") && !inQuotes) {
+          if (ch === "\r" && next === "\n") i++;
+          row.push(cell.trim());
+          if (row.some(Boolean)) rows.push(row);
+          row = [];
+          cell = "";
+        } else {
+          cell += ch;
+        }
+      }
+      if (cell.length > 0 || row.length > 0) {
+        row.push(cell.trim());
+        if (row.some(Boolean)) rows.push(row);
+      }
+
+      if (rows.length < 2) return [];
+      const headers = rows[0].map((h) => h.toLowerCase().trim());
+      return rows.slice(1).map((r) => {
+        const obj = {};
+        headers.forEach((h, idx) => {
+          obj[h] = r[idx] || "";
+        });
+        return obj;
+      });
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function renderMessage(title, message, isError = false) {
+      const app = document.getElementById("app");
+      app.classList.remove("wide");
+      app.innerHTML = `
+        <div class="eyebrow">Nightmare's Nook</div>
+        <h1>${escapeHtml(title)}</h1>
+        <p class="${isError ? "err" : "lead"}">${escapeHtml(message)}</p>
+      `;
+    }
+
+    function renderWelcomeStep(order) {
+      const app = document.getElementById("app");
+      app.classList.remove("wide");
+
+      app.innerHTML = `
+        <div class="eyebrow">Nightmare's Nook</div>
+        <h1>Welcome</h1>
+        <div class="order-tag">Order #${escapeHtml(order.id)}</div>
+        <p class="lead">Hey there! Before heading to checkout, take a quick look over my terms and confirm your order details.</p>
+        <button class="btn" id="toTosBtn" type="button">Continue to Terms</button>
+      `;
+
+      document.getElementById("toTosBtn").addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        renderTosStep(order);
+      });
+    }
+
+    function renderTosStep(order) {
+      const app = document.getElementById("app");
+      app.classList.add("wide");
+
+      app.innerHTML = `
+        <div class="eyebrow">Nightmare's Nook</div>
+        <h1>Terms of Service</h1>
+        <div class="order-tag">Order #${escapeHtml(order.id)}</div>
+
+        <div class="tos-body">
+          <div class="tos-block">
+            <h2>— General Agreement</h2>
+            <p>By commissioning me as your artist, you agree to abide by these terms listed below. Failure to follow these terms may result in the cancellation of your order without a refund, refusal of service, or a possible blacklist from ordering in the future.</p>
+          </div>
+
+          <div class="tos-block">
+            <h2>— Client Expectations</h2>
+            <ul>
+              <li>When ordering, you should have a general idea of what you'd like to receive. This doesn't need to be exact, as it will be discussed further with your artist.</li>
+              <li>You should be aware of the price you'll be paying from commission-rates before opening your order. Only limited time &amp; bundle discounts will be given.</li>
+              <li>At the beginning of your order, a timeline will be given an approximation for completing it. You should not try to rush your artist into getting your order finished quicker.</li>
+              <li>All communications about your order will occur in your designated channel. You shouldn't communicate in DMs unless an unexpected circumstance occurs.</li>
+              <li>Throughout your order, you should remain respectful when communicating with your artist.
+                <ul>
+                  <li>Failure to comply may result in your order being cancelled without the possibility of a refund.</li>
+                </ul>
+              </li>
+              <li>During your order, you are expected to remain active to ensure you can see updates and request any necessary changes.
+                <ul>
+                  <li>Our current response window is normally 72 hours. If you are unable to reach us within this time, your order may be closed without the possibility of a refund.</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+
+          <div class="tos-block">
+            <h2>— Payment/Refund Policies</h2>
+            <ul>
+              <li>All payments should occur upfront. For larger orders, a 50% upfront payment is possible.</li>
+              <li>Once your payment has been received, it will be considered non-refundable, except in cases where the artist cancels the order due to their own inability to complete it.</li>
+              <li>The artist reserves the right to cancel the order at their discretion. This includes the following:
+                <ul>
+                  <li>The client failed to reply within the response window without prior notice.</li>
+                  <li>The client failed to remain respectful during their order.</li>
+                  <li>The client is known for being involved in scam-related behavior.</li>
+                  <li>The designer is unable to fulfill the order. [REFUND TO CLIENT.]</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+
+          <div class="tos-block">
+            <h2>— Usage Rights</h2>
+            <ul>
+              <li>Once you receive your order, you'll be able to use the graphics for personal/group usage. This includes utilising them in your Roblox Game or Discord Server.</li>
+              <li>If you would like to utilise your graphics for commercial usage, please let your artist know so they're able to discuss pricing accordingly.</li>
+              <li>As the artist, I remain the copyright owner of the graphic. This means you are unable to sell the graphic, with the exception of selling groups with other assets.</li>
+              <li>As the artist, I reserve the right to showcase your graphics as portfolio work. If you would prefer us not to do this with your graphic, feel free to let us know.</li>
+            </ul>
+          </div>
+
+          <div class="tos-block">
+            <h2>— Revision/Renders Policy</h2>
+            <ul>
+              <li>During the process, you will be asked lots of different questions about your order. These are to ensure you'll be happy with the end result, and make any relevant changes. You are expected to request changes during this point.</li>
+              <li>Once a render is given, you are able to make small changes. These are called revisions which are given 1-2x per ordered item. Such changes include posing them in a similar way, changing an item they're holding, etc... Additional renders may be given if the relevant addon is purchased.</li>
+              <li>Large changes, like entirely new scenes/concept, will require a fee depending on the severity.</li>
+            </ul>
+          </div>
+
+          <div class="tos-block">
+            <h2>— Misc</h2>
+            <ul>
+              <li>We create only Scene GFX's. For Fashion GFX's, feel free to commission an artist skilled in this area of GFX.</li>
+              <li>We do not create NSFW, or excessively gorey graphics. We tolerate blood, although it should be minimal and suitable for audiences who are 13+.</li>
+            </ul>
+          </div>
+        </div>
+
+        <label class="agree-box">
+          <input type="checkbox" id="tosCheck" />
+          <span>I've read and agree to these terms.</span>
+        </label>
+
+        <button class="btn disabled" id="toReceiptBtn" type="button">Continue to Receipt</button>
+        <button class="back-link" id="backWelcomeBtn" type="button">← Back</button>
+      `;
+
+      const check = document.getElementById("tosCheck");
+      const nextBtn = document.getElementById("toReceiptBtn");
+
+      check.addEventListener("change", () => {
+        nextBtn.classList.toggle("disabled", !check.checked);
+      });
+
+      nextBtn.addEventListener("click", () => {
+        if (check.checked) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          renderReceiptStep(order);
+        }
+      });
+
+      document.getElementById("backWelcomeBtn").addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        renderWelcomeStep(order);
+      });
+    }
+
+    function renderReceiptStep(order) {
+      const app = document.getElementById("app");
+      app.classList.remove("wide");
+
+      const rawTitle = order.title || order.items || order.item || "Commission Order";
+      const items = rawTitle
+        .split(/;|\|/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+      const itemsHtml = items
+        .map(
+          (item) => `
+          <div class="item-line">
+            <span>- ${escapeHtml(item)}</span>
+            <span>${items.length === 1 ? escapeHtml(order.price || "") : "included"}</span>
+          </div>`
+        )
+        .join("");
+
+      app.innerHTML = `
+        <div class="eyebrow">Nightmare's Nook</div>
+        <h1>Receipt</h1>
+        <div class="order-tag">Order #${escapeHtml(order.id)}</div>
+
+        <div class="receipt">
+          <div class="receipt-top">
+            <strong>Nightmare's Nook</strong>
+            <span>#${escapeHtml(order.id)}</span>
+          </div>
+
+          ${itemsHtml}
+
+          <div class="total-line">
+            <span>Total</span>
+            <span>${escapeHtml(order.price || "")}</span>
+          </div>
+
+          <div class="receipt-note">thanks for supporting my work</div>
+        </div>
+
+        <a class="btn" href="${escapeHtml(order.stripe_url)}" rel="noopener">
+          Pay Now
+        </a>
+        <p class="checkout-sub">Opens Stripe Checkout to complete payment.</p>
+
+        <button class="back-link" id="backTosBtn" type="button">← Back to Terms</button>
+      `;
+
+      document.getElementById("backTosBtn").addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        renderTosStep(order);
+      });
+    }
+
+    function renderThankYouStep() {
+      const app = document.getElementById("app");
+      app.classList.add("wide");
+
+      app.innerHTML = `
+        <div class="eyebrow">Nightmare's Nook</div>
+        <div class="paid-grid">
+          <div class="avatar-box">
+            <img src="${escapeHtml(ROBLOX_PFP_URL)}" alt="Nightmare's avatar" />
+          </div>
+          <div class="paid-details">
+            <h1>Thank you!</h1>
+            <p class="lead">Payment went through. I'll message you in your channel soon once I'm on it.</p>
+            <div class="sign-off">
+              <span class="signed-text">signed,</span>
+              <span class="handwriting">nightmare</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function init() {
+      const { id: orderId, isPaid } = getParams();
+
+      if (isPaid) {
+        renderThankYouStep();
+        return;
+      }
+
+      if (!orderId) {
+        renderMessage("Missing Order", "Open the full order link you were sent.");
+        return;
+      }
+
+      try {
+        const res = await fetch(SHEET_CSV_URL, { cache: "no-store" });
+        if (!res.ok) throw new Error("Failed to load sheet");
+        const csvText = await res.text();
+        const orders = parseCSV(csvText);
+
+        const match = orders.find(
+          (o) => (o.id || "").trim().toLowerCase().replace(/^order/i, "") === orderId
+        );
+        const isActive = match && ["true", "yes", "1"].includes((match.active || "").toLowerCase());
+
+        if (!match || !isActive || !match.stripe_url) {
+          renderMessage(
+            "Order Unavailable",
+            "This order link isn't active right now."
+          );
+          return;
+        }
+
+        renderWelcomeStep(match);
+      } catch (err) {
+        renderMessage(
+          "Couldn't Load Order",
+          "Something went wrong grabbing the order sheet. Try refreshing in a bit.",
+          true
+        );
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
